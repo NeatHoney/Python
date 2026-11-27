@@ -31,3 +31,8 @@ print(comprobarLetraDNI("12345678z"))  # True
 print(comprobarLetraDNI("12345678A"))  # False
 print(comprobarLetraDNI("1234567Z"))   # False
 print(comprobarLetraDNI("ABCDEFGHZ"))  # False
+
+
+"""
+if __name__ == '__main__':
+"""
