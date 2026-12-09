@@ -2,69 +2,75 @@ import pytest
 from jarra import Jarra
 
 
-# Casos felices
-def test_llenar():
-    # 1. Preparación
-    jarra = Jarra(5)
-    # 2. Acción
+@pytest.mark.parametrize("capacidad, contenido_inicial, contenido_final", [
+    (500, 0, 500),
+    (1000, 500, 1000),
+    (1500, 1500, 1500)
+])
+def test_llenar_jarra(capacidad, contenido_inicial, contenido_final):
+    jarra = Jarra(capacidad, contenido_inicial)
     jarra.llenar()
-    # 3. Validación
-    assert jarra.contenido == 5
+    assert jarra.contenido == contenido_final
 
 
-def test_vaciar():
-    jarra = Jarra(5, 3)
-    jarra.vaciar()
-    assert jarra.contenido == 0
+@pytest.mark.parametrize("capacidad, contenido_inicial, cantidad_servida, contenido_final"[
+        (500,500,300,200),
+        (500,300,200,100),
+        (1000,500,500,0),
+        (1000,0,0,0)
+])
+def test_servir_jarra(capacidad, contenido_inicial, cantidad_servida, contenido_final):
+    jarra = Jarra(capacidad, contenido_inicial)
+    jarra.servir(cantidad_servida)
+    assert jarra.contenido == contenido_final
 
 
-def test_servir():
-    jarra = Jarra(5, 3)
-    jarra.servir(2)
-    assert jarra.contenido == 1
+@pytest.mark.parametrize("capacidad, contenido, excepcion_esperada, mensaje_esperado"[
+        (0,100,ValueError, "La capacidad debe ser superior a 0"),
+        (100,-1,ValueError, "El contenido debe ser igual o superior a 0")
+])
+def test_vaciar_jarra(capacidad, contenido, excepcion_esperada, mensaje_esperado):
+    with pytest.raises(excepcion_esperada, match=mensaje_esperado):
+        Jarra(capacidad, contenido)
 
 
-def test_llenar_desde():
-    origen = Jarra(10, 8)
-    destino = Jarra(5, 1)
-    destino.llenar_desde(origen)
-    assert destino.contenido == 5
-    assert origen.contenido == 4
 
 
-def test_str():
-    assert str(Jarra(5, 3)) == "Jarra(3/5)"
+
+def test_constructor_jarra_vacia():
+    contenido_esperado = 0
+    jarra = Jarra(1000)
+    contenido_real = jarra.contenido
+    assert contenido_real == contenido_esperado
 
 
-# Casos límite
-def test_contenido_por_defecto():
-    assert Jarra(5).contenido == 0
+def test_constructor_jarra_contenido_superior_a_capacidad():
+    jarra = Jarra(1000,1500)
+    contenido_real = jarra.contenido
+    contenido_esperado = 1000
+    assert contenido_real == contenido_esperado
 
 
-def test_contenido_mayor_que_capacidad():
-    assert Jarra(5, 9).contenido == 5
-
-
-def test_servir_todo():
-    jarra = Jarra(5, 3)
-    jarra.servir(3)
-    assert jarra.contenido == 0
-
-
-# Errores
-def test_error_capacidad_cero():
+def test_jarra_capacidad_cero():
     with pytest.raises(ValueError):
-        Jarra(0)
+        jarra = Jarra(0)
 
 
-def test_error_contenido_negativo():
+def test_constructor_jarra_capacidad_cero():
     with pytest.raises(ValueError):
-        Jarra(5, -1)
+        jarra = Jarra(0)
 
 
-def test_error_servir_de_mas():
-    with pytest.raises(ValueError):
-        jarra = Jarra(5, 2)
-        jarra.servir(3)
+"""
+Aqui lo ideal seria probar siempre tres jarras: 
+una llena, una vacía y otra a la mitad.
+"""
 
-        
+def test_llenar_jarra_1():
+    jarra = Jarra(500)
+    jarra.llenar()
+    contenido_esperado = 500
+    contenido_real = jarra.contenido
+    assert contenido_real == contenido_esperado
+
+

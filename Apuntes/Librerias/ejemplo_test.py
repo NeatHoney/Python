@@ -15,6 +15,16 @@ def test_sumatorio_de_0():
     assert resultado_obtenido == resultado_esperado
 
 
+@pytest.mark.parametrize("entrada, salida", [
+    (1,1),
+    (4, 10),
+    (10, 55),
+    (50, 1275)
+])
+def test_sumatorio_parametrizado(entrada, salida):
+    assert sumatorio(entrada) == salida
+
+
 def test_sumatorio_1():
     # 1. Preparación
     entrada = 3
@@ -32,7 +42,6 @@ def test_sumatorio_error_menor_que_cero():
 def test_sumatorio_error_tipo():
     with pytest.raises(TypeError):
         sumatorio("hola")
-
 
 
 
